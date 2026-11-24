@@ -1,7 +1,8 @@
 <script lang="ts">
 	import MathmlNode from '$stylist/mathml/component/template/mathml-node/index.svelte';
-	import { checkMathmlNode } from '$stylist/mathml/function/check/mathml-node';
+
 	import type { RecipeMathmlFormula } from '$stylist/mathml/interface/recipe/mathml-formula';
+	import createMathmlFormulaComponentState from '$stylist/mathml/component/molecule/mathml-formula/state.svelte';
 
 	let {
 		element = $bindable(null),
@@ -12,10 +13,7 @@
 		...rest
 	}: RecipeMathmlFormula = $props();
 
-	$effect(() => {
-		if (import.meta.env.DEV && !nodes.every((node) => checkMathmlNode(node)))
-			console.warn('[MathmlFormula] Tree breaks MathML Core content models', nodes);
-	});
+	const state = createMathmlFormulaComponentState(() => ({ nodes: nodes }));
 </script>
 
 <!-- Size goes through data-size and CSS: MathMLElement.style is missing in jsdom. -->
