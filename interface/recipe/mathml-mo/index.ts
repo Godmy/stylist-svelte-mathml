@@ -1,8 +1,11 @@
+import type { ComputeIntersectAll } from '$stylist/theme/type/compute/intersect-all';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { SlotMathmlGlobal } from '$stylist/mathml/interface/slot/mathml-global';
 
 /** `<mo>`: Operator, fence, separator or accent. */
-export interface RecipeMathmlMo extends HTMLAttributes<MathMLElement>, SlotMathmlGlobal {
+export interface RecipeMathmlMo extends ComputeIntersectAll<
+	[HTMLAttributes<MathMLElement>, SlotMathmlGlobal]
+> {
 	/** Bound DOM node (`bind:element`). */
 	element?: MathMLElement | null;
 	/** Position used for the operator dictionary lookup. */

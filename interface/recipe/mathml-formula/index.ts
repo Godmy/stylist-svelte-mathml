@@ -1,3 +1,4 @@
+import type { ComputeIntersectAll } from '$stylist/theme/type/compute/intersect-all';
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { TokenFontSize } from '$stylist/design-token/type/alias/font-size';
@@ -5,8 +6,9 @@ import type { SlotMathmlGlobal } from '$stylist/mathml/interface/slot/mathml-glo
 import type { MathmlNode } from '$stylist/mathml/type/alias/mathml-node';
 
 /** Formula: a `<math>` root drawn from a serializable MathML tree or from MathML markup. */
-export interface RecipeMathmlFormula
-	extends Omit<HTMLAttributes<MathMLElement>, 'children'>, SlotMathmlGlobal {
+export interface RecipeMathmlFormula extends ComputeIntersectAll<
+	[Omit<HTMLAttributes<MathMLElement>, 'children'>, SlotMathmlGlobal]
+> {
 	/** Bound `<math>` node (`bind:element`). */
 	element?: MathMLElement | null;
 	/** Children of `<math>` as data; checked with checkMathmlNode in dev. */
